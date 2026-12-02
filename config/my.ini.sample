@@ -1,0 +1,16 @@
+# MẪU THAM KHẢO cho MySQL trên máy phát triển. Không chép nguyên xi lên máy chủ thật.
+# Tập tin my.ini trên XAMPP thường nằm trong thư mục mysql/bin hoặc truy cập qua Control Panel > MySQL > Config.
+# Sao lưu file hiện tại trước khi sửa; sửa sai có thể khiến MySQL không khởi động.
+
+[mysqld]
+# Dùng cho môi trường phát triển có RAM hạn chế; chỉ là điểm bắt đầu, cần đo tải thực tế.
+# innodb_buffer_pool_size=256M
+# max_connections=100
+# tmp_table_size=32M
+# max_heap_table_size=32M
+# slow_query_log=1
+# slow_query_log_file="mysql-slow.log"
+# long_query_time=1
+
+# Ghi chú: buffer pool nên cân theo RAM dành cho MySQL và ứng dụng khác.
+# Không tăng max_connections một cách máy móc vì mỗi kết nối cũng cần tài nguyên.

@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.28", ranksep="0.45", fontname="DejaVu Sans", label="MÔ HÌNH DỮ LIỆU LÕI", labelloc="t", fontsize=18];
+  node [shape=record, style="filled", fontname="DejaVu Sans", fontsize=9, color="#bfd1c5", fillcolor="#f2f8f4", fontcolor="#264c3a", margin="0.10,0.08"];
+  edge [color="#678e79", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+  users [label="{users|PK id\lusername (UNIQUE)\lrole, is_active\l}"];
+  animals [label="{animals|PK id\lanimal_code (UNIQUE)\lspecies, status, quantity\l}"];
+  feed [label="{feed_items|PK id\lfeed_code (UNIQUE)\lstock_qty, min_stock\l}"];
+  movement [label="{feed_movements|PK id\lFK feed_item_id\lFK created_by\lmovement_type, quantity\l}"];
+  health [label="{health_records|PK id\lFK animal_id (NULL)\lvisit_date, status, cost\l}"];
+  production [label="{production_records|PK id\lFK animal_id (NULL)\lFK created_by\lproduct_type, quantity, date\l}"];
+  sales [label="{sales|PK id\lFK created_by\lcategory, quantity, unit_price\lsold_at\l}"];
+  animals -> health [label="1 : N"];
+  animals -> production [label="1 : N"];
+  feed -> movement [label="1 : N"];
+  users -> movement [label="1 : N", style=dashed];
+  users -> production [label="1 : N", style=dashed];
+  users -> sales [label="1 : N", style=dashed];
+  {rank=same; animals; feed; users;}
+  {rank=same; health; production; movement; sales;}
+}

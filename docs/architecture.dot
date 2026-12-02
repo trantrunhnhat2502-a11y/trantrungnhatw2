@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.50", fontname="DejaVu Sans", labelloc="t", label="KIẾN TRÚC TỔNG QUAN FARMCARE", fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#b7cfc1", fillcolor="#f0f7f2", fontcolor="#234637", margin="0.18,0.12"];
+  edge [color="#639a7b", arrowsize=0.8, fontname="DejaVu Sans", fontsize=9];
+  user [label="Người dùng\nQuản trị viên / Nhân viên", fillcolor="#e0f1e6"];
+  ui [label="Giao diện trình duyệt\nHTML + CSS responsive"];
+  php [label="Ứng dụng PHP 8 + PDO\nXác thực · CSRF · phân quyền\nNghiệp vụ · phân trang"];
+  mysql [label="MySQL / MariaDB\nInnoDB · khóa ngoại · chỉ mục\nGiao dịch · dữ liệu báo cáo", fillcolor="#e5effb", color="#b5c7df", fontcolor="#234b76"];
+  mods [label="Các phân hệ\nĐàn vật nuôi · Kho thức ăn · Thú y\nSản lượng · Bán hàng · Báo cáo"];
+  perf [label="Tối ưu & vận hành\nEXPLAIN · slow query log · sao lưu\nđo tải trước/sau", fillcolor="#fff4df", color="#e4cf9a", fontcolor="#6d521b"];
+  user -> ui -> php -> mysql;
+  php -> mods [dir=both];
+  mysql -> perf [dir=both, style=dashed];
+}
